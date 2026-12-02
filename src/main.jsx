@@ -20,6 +20,7 @@ const legalHashMap = {
 };
 
 const navItems = [
+  { label: "Meet my Mom", href: "#meet-my-mom" },
   { label: "About", href: "#about" },
   { label: "Procedures", href: "#procedures" },
   { label: "Gallery", href: "#gallery" },
@@ -1079,7 +1080,8 @@ function App() {
   const [legalModal, setLegalModal] = useState(null);
   const closeMenu = () => setMenuOpen(false);
   const currentProcedurePage = procedurePages.find((page) => page.path === window.location.pathname);
-  const homePrefix = currentProcedurePage ? "/" : "";
+  const isMomPage = window.location.pathname.replace(/\/$/, "") === "/meet-my-mom";
+  const homePrefix = currentProcedurePage || isMomPage ? "/" : "";
 
   useEffect(() => {
     const openLegalFromHash = () => setLegalModal(legalHashMap[window.location.hash] ?? null);
@@ -1097,16 +1099,16 @@ function App() {
   }, [currentProcedurePage]);
 
   useEffect(() => {
-    document.title = currentProcedurePage?.pageTitle ?? "Facial Plastic Surgery & Jaw Surgery in Utah County | Dr. John Varner";
+    document.title = isMomPage ? "Meet my Mom | Dr. John Varner" : currentProcedurePage?.pageTitle ?? "Facial Plastic Surgery & Jaw Surgery in Utah County | Dr. John Varner";
     const descriptionTag = document.querySelector('meta[name="description"]');
     if (descriptionTag) {
       descriptionTag.setAttribute(
         "content",
-        currentProcedurePage?.metaDescription ??
+        isMomPage ? "Explore Dr. Varner's mother's face and neck lift journey through her story, Instagram videos, and before and after photographs." : currentProcedurePage?.metaDescription ??
           "Varner Facial Plastics & Jaw Surgery in Utah County provides facial plastic surgery, reconstructive surgery, jaw surgery, rhinoplasty, eyelid surgery, and deep plane facelift care with Dr. John Varner, MD, DDS."
       );
     }
-  }, [currentProcedurePage]);
+  }, [currentProcedurePage, isMomPage]);
 
   const closeLegalModal = () => {
     setLegalModal(null);
@@ -1134,7 +1136,7 @@ function App() {
 
           <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary navigation">
             {navItems.map((item) => (
-              <a key={item.href} href={`${homePrefix}${item.href}`} className="nav-link">
+              <a key={item.href} href={item.href.startsWith("#") ? `${homePrefix}${item.href}` : item.href} className="nav-link">
                 {item.label}
               </a>
             ))}
@@ -1158,7 +1160,7 @@ function App() {
           <nav className="border-t border-charcoal/10 px-5 pb-5 lg:hidden" aria-label="Mobile navigation">
             <div className="mx-auto grid max-w-7xl gap-3 pt-4">
               {navItems.map((item) => (
-                <a key={item.href} href={`${homePrefix}${item.href}`} className="mobile-link" onClick={closeMenu}>
+                <a key={item.href} href={item.href.startsWith("#") ? `${homePrefix}${item.href}` : item.href} className="mobile-link" onClick={closeMenu}>
                   {item.label}
                 </a>
               ))}
@@ -1171,11 +1173,14 @@ function App() {
       </header>
 
       <main id="top">
-        {currentProcedurePage ? (
+        {isMomPage ? (
+          <MeetMyMom expanded />
+        ) : currentProcedurePage ? (
           <ProcedurePage page={currentProcedurePage} />
         ) : (
           <>
             <Hero />
+            <MeetMyMom />
             <TrustBar />
             <Procedures />
             <About />
@@ -1192,6 +1197,100 @@ function App() {
         <LegalModal document={legalDocuments[legalModal]} onClose={closeLegalModal} />
       )}
     </div>
+  );
+}
+
+function MeetMyMom({ expanded = false }) {
+  const reels = ["DfOGrj6xqfF", "DfvnJMLRQxZ", "De7YOLFRC1U"];
+
+  return (
+    <section id="meet-my-mom" className="section border-y border-line bg-[#12110f]" aria-labelledby="meet-my-mom-title">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow">A personal facelift journey</p>
+          {expanded ? (
+            <h1 id="meet-my-mom-title" className="heading mt-5">Meet my Mom</h1>
+          ) : (
+            <h2 id="meet-my-mom-title" className="heading mt-5">Meet my Mom</h2>
+          )}
+          <p className="mt-7 text-lg leading-8 text-ivory/75">
+            After opening his new practice in Utah County, Dr. Varner's mother trusted him to perform her extended deep plane face and neck lift, awake under local anesthesia and Valium. At her eight-week update, she was healing beautifully. Follow her journey and ongoing healing progress on Instagram, and discover Dr. Varner's artistic eye and attention to detail in facial rejuvenation that aims to help you look like a refreshed version of yourself.
+          </p>
+          {expanded && (
+            <div className="mt-7 space-y-6 text-left text-lg leading-8 text-ivory/75">
+              <h2 className="font-serif text-4xl text-ivory">A journey built on trust</h2>
+              <p>
+                Choosing a surgeon is personal. For Dr. Varner's mother, that choice meant placing her trust in her son as he opened his new practice in Utah County. She underwent an extended deep plane face and neck lift while awake, with local anesthesia and Valium.
+              </p>
+              <h2 className="font-serif text-4xl text-ivory">Follow her healing progress</h2>
+              <p>
+                At her eight-week update, she was healing beautifully. These three Instagram reels offer a glimpse into her facelift journey. Follow Dr. Varner on Instagram for continued updates on her healing and more facial rejuvenation cases from the practice.
+              </p>
+              <h2 className="font-serif text-4xl text-ivory">An artistic eye for facial rejuvenation</h2>
+              <p>
+                Dr. Varner specializes in deep plane facelifts, with an emphasis on natural-looking facial rejuvenation. His artistic eye and attention to detail guide an individualized approach, with the goal of helping you look like a refreshed version of yourself.
+              </p>
+            </div>
+          )}
+          <ExternalConsultationLink className="btn btn-outline-light mt-8 justify-center">
+            Request a complimentary consultation
+          </ExternalConsultationLink>
+          {!expanded && (
+            <p className="mt-5">
+              <a href="/meet-my-mom" className="text-base text-taupe underline underline-offset-4 hover:text-ivory">Read her full story</a>
+            </p>
+          )}
+        </div>
+        <div className="mt-12 grid min-w-0 gap-6 md:grid-cols-3">
+          {reels.map((id, index) => (
+            <article key={id} className="min-w-0 overflow-hidden rounded-2xl border border-line bg-charcoal">
+              <a
+                href={`https://www.instagram.com/reel/${id}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block text-center text-base font-medium text-ivory transition hover:text-taupe focus-visible:outline focus-visible:outline-2 focus-visible:outline-taupe focus-visible:outline-offset-[-2px]"
+                aria-label={`Watch Meet my Mom reel ${index + 1} on Instagram (opens in a new tab)`}
+              >
+                <div className="relative aspect-[4/5] overflow-hidden bg-black">
+                  <img
+                    src={`/assets/meet-my-mom-reel-${index + 1}.png`}
+                    alt={[
+                      "Dr. Varner's mother's profile following facial rejuvenation",
+                      "Before and after comparison at 5.5 weeks following surgery",
+                      "Before and after comparison of the lower face and neck"
+                    ][index]}
+                    width="1080"
+                    height="1350"
+                    loading="lazy"
+                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span aria-hidden="true" className="absolute bottom-4 right-4 grid h-12 w-12 place-items-center rounded-full border border-white/50 bg-black/70 text-white shadow-lg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  </span>
+                </div>
+                <span className="flex min-h-14 items-center justify-center border-t border-line px-4 py-4">Watch on Instagram</span>
+              </a>
+            </article>
+          ))}
+        </div>
+        <img
+          src="/assets/meet-my-mom-billboard.png"
+          alt="Meet my Mom: side-by-side before and after profile photographs from Dr. Varner's mother's face and neck lift. Varner Facial Plastics & Jaw Surgery."
+          width="1500"
+          height="416"
+          loading="lazy"
+          className="mt-10 h-auto w-full rounded-xl border border-line"
+        />
+        {expanded && (
+          <div className="mx-auto mt-12 max-w-2xl text-center">
+            <h2 className="font-serif text-4xl">Start your own conversation</h2>
+            <p className="mt-5 text-lg leading-8 text-ivory/75">Meet with Dr. Varner to discuss your goals, questions, and a personalized approach to facial rejuvenation.</p>
+            <ExternalConsultationLink className="btn btn-outline-light mt-7 justify-center">Request a complimentary consultation</ExternalConsultationLink>
+            <p className="mt-6"><a href="/" className="text-taupe underline underline-offset-4 hover:text-ivory">Return to the homepage</a></p>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
