@@ -1121,8 +1121,8 @@ function App() {
     <div className="min-h-screen bg-charcoal text-ivory">
       <UtilityBar />
       <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-ivory text-charcoal shadow-[0_1px_0_rgba(0,0,0,0.06)]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 lg:px-8">
-          <a href="/" className="group flex min-w-0 items-center" onClick={closeMenu}>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 lg:px-8">
+          <a href="/" className="group flex min-w-0 shrink-0 items-center" onClick={closeMenu}>
             <LogoMark />
             <div className="sr-only">
               <p className="font-serif text-xl leading-none tracking-wide sm:text-2xl">
@@ -1134,7 +1134,7 @@ function App() {
             </div>
           </a>
 
-          <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary navigation">
+          <nav className="hidden shrink-0 items-center gap-5 whitespace-nowrap xl:flex" aria-label="Primary navigation">
             {navItems.map((item) => (
               <a key={item.href} href={item.href.startsWith("#") ? `${homePrefix}${item.href}` : item.href} className="nav-link">
                 {item.label}
@@ -1146,7 +1146,7 @@ function App() {
           </nav>
 
           <button
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-charcoal/15 text-charcoal lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-charcoal/15 text-charcoal xl:hidden"
             type="button"
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
@@ -1157,7 +1157,7 @@ function App() {
         </div>
 
         {menuOpen && (
-          <nav className="border-t border-charcoal/10 px-5 pb-5 lg:hidden" aria-label="Mobile navigation">
+          <nav className="border-t border-charcoal/10 px-5 pb-5 xl:hidden" aria-label="Mobile navigation">
             <div className="mx-auto grid max-w-7xl gap-3 pt-4">
               {navItems.map((item) => (
                 <a key={item.href} href={item.href.startsWith("#") ? `${homePrefix}${item.href}` : item.href} className="mobile-link" onClick={closeMenu}>
@@ -1323,7 +1323,7 @@ function UtilityBar() {
 
 function LogoMark() {
   return (
-    <span className="grid h-16 w-[300px] max-w-[62vw] shrink-0 place-items-center overflow-hidden bg-ivory text-charcoal sm:w-[420px] lg:w-[520px]">
+    <span className="grid h-16 w-[300px] max-w-[62vw] shrink-0 place-items-center overflow-hidden bg-ivory text-charcoal sm:w-[420px] xl:w-[360px]">
       <img src="/assets/logo-horizontal.png" alt="" className="h-full w-full object-contain object-left" />
     </span>
   );
